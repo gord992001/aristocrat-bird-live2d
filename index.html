@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>維多利亞貴族小鳥 Live2D 互動工作室 — 16 層換裝拆件與布料／羽飾物理</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="sidebar-open">
+  <div id="stage-wrap">
+    <canvas id="live2d-canvas"></canvas>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <div class="brand-icon">👑</div>
+      <div>
+        <div class="brand-title">維多利亞貴族小鳥 Live2D 工作室</div>
+        <div class="brand-sub">雙原圖精準拆件 · 16 層可換裝圖層 · 14 階層骨架 · 羽飾與披風物理</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn" id="btn-skeleton"><span>🦴</span> 骨架檢視</button>
+      <button class="pill-btn" id="btn-explode"><span>🧩</span> 圖層爆炸</button>
+      <button class="pill-btn" id="btn-bg"><span>🎞️</span> 藍圖背景</button>
+      <button class="pill-btn" id="btn-gallery"><span>🖼️</span> 拆件總覽與 PSD</button>
+      <button class="pill-btn" id="btn-audio"><span>🔊</span> 音效開</button>
+      <button class="pill-btn active" id="btn-sidebar"><span>⚙️</span> 控制面板</button>
+    </div>
+  </header>
+
+  <!-- Left Live Wardrobe Switcher -->
+  <nav class="wardrobe-rail" aria-label="即時換裝">
+    <div class="rail-title">✨ 即時換裝</div>
+    <button class="wardrobe-btn active" data-wardrobe="full">👑 貴族全套盛裝</button>
+    <button class="wardrobe-btn" data-wardrobe="beret">🎩 只戴貝雷帽</button>
+    <button class="wardrobe-btn" data-wardrobe="cape">🧥 只穿毛呢披風</button>
+    <button class="wardrobe-btn" data-wardrobe="bare">🐦 自然原貌</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom Interactive Play Dock -->
+  <section class="bottom-dock">
+    <div class="hint-banner">
+      💡 移動滑鼠讓小鳥優雅追視 · 輕撫頭頂會瞇眼撒嬌 · 點擊帽羽或披風會觸發彈簧布料物理！
+    </div>
+    <div class="dock-bar">
+      <button class="dock-btn active" data-expr="idle">😌 優雅</button>
+      <button class="dock-btn" data-expr="happy">😊 開心</button>
+      <button class="dock-btn" data-expr="regal">👑 抬頭傲嬌</button>
+      <button class="dock-btn" data-expr="sparkle">✨ 星星眼</button>
+      <button class="dock-btn" data-expr="sleepy">😴 小憩</button>
+      <button class="dock-btn" data-expr="surprised">😲 驚訝</button>
+
+      <div class="dock-divider"></div>
+
+      <button class="dock-btn action-toy" id="btn-berry">🫐 餵藍莓</button>
+      <button class="dock-btn action-toy" id="btn-seed">🌻 餵瓜子</button>
+      <button class="dock-btn action-toy" id="btn-aria">🎵 夜鶯詠嘆調</button>
+      <button class="dock-btn action-toy" id="btn-flap">🪶 展翼擺袍</button>
+    </div>
+  </section>
+
+  <!-- Right Live2D Studio Inspector Sidebar -->
+  <aside class="studio-sidebar" id="studio-sidebar">
+    <div class="sidebar-tabs">
+      <button class="tab-btn active" data-tab="params">參數控制</button>
+      <button class="tab-btn" data-tab="layers">16 層圖層</button>
+      <button class="tab-btn" data-tab="skeleton">骨架物理</button>
+    </div>
+
+    <div class="sidebar-body">
+      <!-- TAB 1: Parameters -->
+      <div class="tab-pane active" id="pane-params">
+        <div class="section-row">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="chk-auto" checked />
+            啟用自動呼吸、眨眼與追蹤
+          </label>
+          <button class="mini-pill" id="btn-reset">重設</button>
+        </div>
+        <div id="param-sliders"></div>
+      </div>
+
+      <!-- TAB 2: 16 Split Layers -->
+      <div class="tab-pane" id="pane-layers">
+        <div class="explode-card">
+          <div class="param-head">
+            <span class="param-name">🧩 16 層圖層爆炸展開</span>
+            <span class="param-val" id="explode-val">0%</span>
+          </div>
+          <input type="range" id="slider-explode" min="0" max="100" value="0" />
+          <div style="font-size:11px;color:var(--panel-muted);margin-top:5px;">
+            支援本體羽毛與維多利亞服飾獨立開關，滑鼠停在圖層上可即時金光高亮。
+          </div>
+        </div>
+
+        <div class="section-row" style="margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:700;">Live2D 圖層清單（底層 → 頂層）</span>
+          <button class="mini-pill" id="btn-show-all">全部顯示</button>
+        </div>
+
+        <div class="layer-list" id="layer-list"></div>
+
+        <div class="download-stack">
+          <a class="dl-btn" href="aristocrat_bird_live2d.psd" download>⬇️ 下載 Live2D Cubism 多圖層 PSD (16 層)</a>
+          <a class="dl-btn secondary" href="rig_data.json" download>📄 下載骨架與物理設定檔 (rig_data.json)</a>
+        </div>
+      </div>
+
+      <!-- TAB 3: Skeleton & Physics -->
+      <div class="tab-pane" id="pane-skeleton">
+        <div class="section-row">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="chk-skeleton-sync" />
+            顯示即時骨架覆蓋層
+          </label>
+        </div>
+
+        <div class="bone-tree">Root (木枝與腳爪固定軸)
+ └─ Body (胸羽呼吸與搖擺)
+     ├─ Wing_L (左後翼)
+     ├─ Wing_R (右主翼拍動骨)
+     ├─ Cape_L (毛呢左披風布料物理)
+     ├─ Cape_R (毛呢右披風金鍊物理)
+     ├─ Bow_Cameo (絲絨蝴蝶結鐘擺物理)
+     └─ Neck (頸部軸心)
+         └─ Head (2.5D 視差主骨)
+             ├─ Eye (眼球追蹤＋眨眼)
+             ├─ Beak_Upper / Beak_Lower
+             └─ Beret (絲絨貝雷帽視差)
+                 └─ Feather (帽羽彈簧物理骨)</div>
+
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;">即時物理與骨架遙測</div>
+        <div class="telemetry-grid">
+          <div class="tele-box">
+            <div class="tele-label">頭部轉動 (X / Y)</div>
+            <div class="tele-num" id="tele-head">0.0° / 0.0°</div>
+          </div>
+          <div class="tele-box">
+            <div class="tele-label">帽羽彈簧速度</div>
+            <div class="tele-num" id="tele-feather">0.00</div>
+          </div>
+          <div class="tele-box">
+            <div class="tele-label">披風布料擺幅</div>
+            <div class="tele-num" id="tele-cape">0.0°</div>
+          </div>
+          <div class="tele-box">
+            <div class="tele-label">蝴蝶結鐘擺角</div>
+            <div class="tele-num" id="tele-bow">0.0°</div>
+          </div>
+        </div>
+
+        <div style="font-size:11.6px;line-height:1.65;color:var(--panel-muted);">
+          利用兩張完全對齊的「盛裝版」與「自然原貌版」照片計算像素差異與軟羽化遮罩，完整分離 <strong>帽羽、貝雷帽、披風左右片、蝴蝶結胸針</strong> 與 <strong>底層自然小鳥羽毛與雙翼</strong>，穿脫服飾時底層羽毛依然零破綻。
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Gallery Modal -->
+  <div class="modal-backdrop" id="gallery-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>👑 原圖對照 ＆ 16 層 Live2D 拆件總覽</h2>
+        <button class="modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="gallery-box">
+          <h3>📷 原始雙照對照（盛裝版 ＆ 自然原貌版）</h3>
+          <div class="ref-pair">
+            <img data-asset="assets/ref_dressed.jpg" src="" alt="Original Dressed" />
+            <img data-asset="assets/ref_base.jpg" src="" alt="Original Bare" />
+          </div>
+          <div class="download-stack" style="margin-top:12px;">
+            <a class="dl-btn" href="aristocrat_bird_live2d.psd" download>⬇️ 下載 16 層 Live2D PSD 檔</a>
+            <a class="dl-btn secondary" href="rig_data.json" download>📄 下載骨架 JSON 設定檔</a>
+          </div>
+        </div>
+        <div class="gallery-box">
+          <h3>🧩 16 層透明去背拆件接觸表（本體 10 層＋貴族服飾 6 層）</h3>
+          <img data-asset="assets/preview_layers.png" src="" alt="16 Split Layers Preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets-bundle.js"></script>
+  <script src="audio-songbird.js"></script>
+  <script src="live2d-bird-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

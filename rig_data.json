@@ -1,0 +1,446 @@
+{
+  "version": "1.0.0",
+  "standard": "Live2D Cubism Parameter Compatible (Photorealistic Couture Rig)",
+  "canvasW": 769,
+  "canvasH": 1024,
+  "displayName": "維多利亞貴族小鳥 (Victorian Aristocrat Songbird)",
+  "psdFile": "aristocrat_bird_live2d.psd",
+  "eye": {
+    "cx": 393,
+    "cy": 309,
+    "rx": 15,
+    "ry": 16,
+    "farCx": 284,
+    "farCy": 300,
+    "farRx": 7,
+    "farRy": 10,
+    "maxMoveX": 4.5,
+    "maxMoveY": 4.2,
+    "lidColor": "#1d1917",
+    "lashColor": "#0c0a09"
+  },
+  "blush": {
+    "file": "assets/layers/17_blush.png",
+    "x": 378,
+    "y": 317,
+    "w": 69,
+    "h": 55
+  },
+  "bones": [
+    {
+      "id": "root",
+      "name": "Root (枝頭腳爪基準)",
+      "parent": null,
+      "x": 420,
+      "y": 805
+    },
+    {
+      "id": "body",
+      "name": "Body (身體呼吸主骨)",
+      "parent": "root",
+      "x": 395,
+      "y": 710
+    },
+    {
+      "id": "wing_L",
+      "name": "Wing_L (左後翼)",
+      "parent": "body",
+      "x": 268,
+      "y": 495
+    },
+    {
+      "id": "wing_R",
+      "name": "Wing_R (右主翼拍動骨)",
+      "parent": "body",
+      "x": 470,
+      "y": 480
+    },
+    {
+      "id": "cape_L",
+      "name": "Cape_L (左披風布料物理)",
+      "parent": "body",
+      "x": 292,
+      "y": 482
+    },
+    {
+      "id": "cape_R",
+      "name": "Cape_R (右披風金鍊物理)",
+      "parent": "body",
+      "x": 462,
+      "y": 476
+    },
+    {
+      "id": "bow",
+      "name": "Bow_Cameo (蝴蝶結擺動骨)",
+      "parent": "body",
+      "x": 354,
+      "y": 548
+    },
+    {
+      "id": "neck",
+      "name": "Neck (頸部軸心)",
+      "parent": "body",
+      "x": 382,
+      "y": 412
+    },
+    {
+      "id": "head",
+      "name": "Head (頭部 2.5D 主骨)",
+      "parent": "neck",
+      "x": 376,
+      "y": 322
+    },
+    {
+      "id": "eye",
+      "name": "Eye (眼球追蹤骨)",
+      "parent": "head",
+      "x": 393,
+      "y": 309
+    },
+    {
+      "id": "beak_U",
+      "name": "Beak_Upper (上喙)",
+      "parent": "head",
+      "x": 346,
+      "y": 294
+    },
+    {
+      "id": "beak_L",
+      "name": "Beak_Lower (下喙發聲)",
+      "parent": "head",
+      "x": 346,
+      "y": 310
+    },
+    {
+      "id": "beret",
+      "name": "Beret (貝雷帽視差骨)",
+      "parent": "head",
+      "x": 400,
+      "y": 250
+    },
+    {
+      "id": "feather",
+      "name": "Feather (帽羽彈簧物理骨)",
+      "parent": "beret",
+      "x": 454,
+      "y": 292
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ParamAngleX",
+      "name": "頭部左右轉動 (Head X)",
+      "min": -30,
+      "max": 30,
+      "default": 0
+    },
+    {
+      "id": "ParamAngleY",
+      "name": "頭部上下抬低 (Head Y)",
+      "min": -30,
+      "max": 30,
+      "default": 0
+    },
+    {
+      "id": "ParamAngleZ",
+      "name": "頭部優雅歪頭 (Head Tilt Z)",
+      "min": -25,
+      "max": 25,
+      "default": 0
+    },
+    {
+      "id": "ParamBodyAngleX",
+      "name": "身體左右搖擺 (Body X)",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    {
+      "id": "ParamBodyAngleZ",
+      "name": "身體傾角 (Body Z)",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    {
+      "id": "ParamEyeOpen",
+      "name": "雙眼開合 (Eye Open)",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "ParamEyeSmile",
+      "name": "開心瞇眼 (Eye Smile ^ ^)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamEyeBallX",
+      "name": "眼球左右追蹤 (EyeBall X)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamEyeBallY",
+      "name": "眼球上下追蹤 (EyeBall Y)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamMouthOpenY",
+      "name": "鳥喙開合鳴唱 (Beak Open)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamWingFlap",
+      "name": "翅膀拍動 (Wing Flap)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamFeatherSway",
+      "name": "帽羽飄動物理 (Feather Physics)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamCapeSway",
+      "name": "披風布料擺動 (Cape Physics)",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ParamBreath",
+      "name": "胸羽呼吸起伏 (Breath)",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "ParamCheek",
+      "name": "貴族害羞微紅 (Cheek Blush)",
+      "min": 0,
+      "max": 1,
+      "default": 0.0
+    }
+  ],
+  "layers": [
+    {
+      "id": "01_branch",
+      "label": "自然木枝棲架 (Branch)",
+      "file": "assets/layers/01_branch.png",
+      "x": 127,
+      "y": 721,
+      "w": 642,
+      "h": 158,
+      "pivotX": 420,
+      "pivotY": 825,
+      "bone": "root",
+      "group": "stage"
+    },
+    {
+      "id": "02_wing_L",
+      "label": "左側後翼 (Back Wing)",
+      "file": "assets/layers/02_wing_L.png",
+      "x": 225,
+      "y": 465,
+      "w": 107,
+      "h": 192,
+      "pivotX": 268,
+      "pivotY": 495,
+      "bone": "body",
+      "group": "bird"
+    },
+    {
+      "id": "03_foot_L",
+      "label": "左腳爪 (Left Foot)",
+      "file": "assets/layers/03_foot_L.png",
+      "x": 320,
+      "y": 763,
+      "w": 58,
+      "h": 108,
+      "pivotX": 352,
+      "pivotY": 782,
+      "bone": "root",
+      "group": "bird"
+    },
+    {
+      "id": "04_foot_R",
+      "label": "右腳爪 (Right Foot)",
+      "file": "assets/layers/04_foot_R.png",
+      "x": 460,
+      "y": 749,
+      "w": 63,
+      "h": 99,
+      "pivotX": 490,
+      "pivotY": 768,
+      "bone": "root",
+      "group": "bird"
+    },
+    {
+      "id": "05_body",
+      "label": "自然蓬鬆身體 (Body Torso)",
+      "file": "assets/layers/05_body.png",
+      "x": 223,
+      "y": 375,
+      "w": 387,
+      "h": 433,
+      "pivotX": 392,
+      "pivotY": 720,
+      "bone": "body",
+      "group": "bird"
+    },
+    {
+      "id": "06_wing_R",
+      "label": "右側褐羽主翼 (Right Wing)",
+      "file": "assets/layers/06_wing_R.png",
+      "x": 430,
+      "y": 438,
+      "w": 179,
+      "h": 341,
+      "pivotX": 470,
+      "pivotY": 480,
+      "bone": "body",
+      "group": "bird"
+    },
+    {
+      "id": "07_head_base",
+      "label": "頭部基底與眼窩 (Head Base)",
+      "file": "assets/layers/07_head_base.png",
+      "x": 240,
+      "y": 218,
+      "w": 255,
+      "h": 238,
+      "pivotX": 382,
+      "pivotY": 412,
+      "bone": "head",
+      "group": "bird"
+    },
+    {
+      "id": "08_eye_pupil",
+      "label": "光澤眼球與高光 (Eye Pupil)",
+      "file": "assets/layers/08_eye_pupil.png",
+      "x": 374,
+      "y": 289,
+      "w": 39,
+      "h": 41,
+      "pivotX": 393,
+      "pivotY": 309,
+      "bone": "eye",
+      "group": "bird"
+    },
+    {
+      "id": "09_beak_lower",
+      "label": "下喙發聲軸 (Lower Beak)",
+      "file": "assets/layers/09_beak_lower.png",
+      "x": 259,
+      "y": 261,
+      "w": 94,
+      "h": 64,
+      "pivotX": 346,
+      "pivotY": 310,
+      "bone": "head",
+      "group": "bird"
+    },
+    {
+      "id": "10_beak_upper",
+      "label": "上喙 (Upper Beak)",
+      "file": "assets/layers/10_beak_upper.png",
+      "x": 244,
+      "y": 232,
+      "w": 122,
+      "h": 84,
+      "pivotX": 346,
+      "pivotY": 294,
+      "bone": "head",
+      "group": "bird"
+    },
+    {
+      "id": "11_cape_back",
+      "label": "披風內襯後擺 (Cape Back)",
+      "file": "assets/layers/11_cape_back.png",
+      "x": 177,
+      "y": 705,
+      "w": 452,
+      "h": 74,
+      "pivotX": 395,
+      "pivotY": 725,
+      "bone": "body",
+      "group": "cape"
+    },
+    {
+      "id": "12_cape_left",
+      "label": "毛呢披風左片 (Cape Left)",
+      "file": "assets/layers/12_cape_left.png",
+      "x": 166,
+      "y": 448,
+      "w": 202,
+      "h": 329,
+      "pivotX": 292,
+      "pivotY": 482,
+      "bone": "cape_L",
+      "group": "cape"
+    },
+    {
+      "id": "13_cape_right",
+      "label": "毛呢披風右片與金鍊 (Cape Right)",
+      "file": "assets/layers/13_cape_right.png",
+      "x": 349,
+      "y": 430,
+      "w": 305,
+      "h": 349,
+      "pivotX": 462,
+      "pivotY": 476,
+      "bone": "cape_R",
+      "group": "cape"
+    },
+    {
+      "id": "14_bow_cameo",
+      "label": "絲絨蝴蝶結與浮雕胸針 (Cameo Bow)",
+      "file": "assets/layers/14_bow_cameo.png",
+      "x": 257,
+      "y": 493,
+      "w": 225,
+      "h": 191,
+      "pivotX": 354,
+      "pivotY": 548,
+      "bone": "bow",
+      "group": "bow"
+    },
+    {
+      "id": "15_beret",
+      "label": "酒紅絲絨貝雷帽 (Velvet Beret)",
+      "file": "assets/layers/15_beret.png",
+      "x": 287,
+      "y": 187,
+      "w": 232,
+      "h": 225,
+      "pivotX": 400,
+      "pivotY": 290,
+      "bone": "head",
+      "group": "beret"
+    },
+    {
+      "id": "16_beret_feather",
+      "label": "金珍珠別針與羽飾 (Feather Plume)",
+      "file": "assets/layers/16_beret_feather.png",
+      "x": 425,
+      "y": 201,
+      "w": 178,
+      "h": 147,
+      "pivotX": 454,
+      "pivotY": 292,
+      "bone": "feather",
+      "group": "feather"
+    }
+  ]
+}
